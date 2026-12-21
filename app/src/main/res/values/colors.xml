@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 本文件是「日间（浅色）」配色；深色配色见 res/values-night/colors.xml。
+         主题选「跟随系统」时，系统处于深色模式会自动使用 values-night 里的那套颜色。 -->
+    <color name="brand">#3D6BFF</color>
+    <color name="brand_dark">#2B4FD8</color>
+    <!-- 选中页签的底色：浅色下用淡蓝，深色下用品牌蓝 -->
+    <color name="brand_soft">#DCE6FF</color>
+    <!-- 链接、可点击文字用色 -->
+    <color name="accent">#2B4FD8</color>
+    <color name="bg">#F1F3F7</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="text_main">#1B2028</color>
+    <color name="text_dim">#6B7280</color>
+    <!-- 卡片 / 背景上的高对比文字：浅色下是深色，深色下是白色 -->
+    <color name="text_white">#12161C</color>
+    <!-- 品牌色（蓝底）上的文字，任何主题下都用白色 -->
+    <color name="text_onbrand">#FFFFFF</color>
+    <color name="line">#E2E6EE</color>
+    <color name="transparent">#00000000</color>
+</resources>
