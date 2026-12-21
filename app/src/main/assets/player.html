@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>播放</title>
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; background: #000; overflow: hidden; }
+        #v { width: 100%; height: 100%; background: #000; display: block; }
+    </style>
+</head>
+<body>
+<video id="v" controls autoplay playsinline preload="auto"></video>
+<script src="hls.min.js"></script>
+<script>
+    (function () {
+        var v = document.getElementById('v');
+        var hls = null;
+
+        function destroy() {
+            if (hls) {
+                try { hls.destroy(); } catch (e) { }
+                hls = null;
+            }
+        }
+
+        /* Android 侧通过 evaluateJavascript 调用本函数，传入本站中转后的播放地址 */
+        window.playUrl = function (url) {
+            try {
+                if (!url) return;
+                destroy();
+                if (v.canPlayType('application/vnd.apple.mpegurl')) {
+                    v.src = url;
+                    v.play();
+                    return;
+                }
+                if (window.Hls && Hls.isSupported()) {
+                    hls = new Hls({ maxBufferLength: 30, enableWorker: true });
+                    hls.loadSource(url);
+                    hls.attachMedia(v);
+                    hls.on(Hls.Events.MANIFEST_PARSED, function () { v.play(); });
+                    hls.on(Hls.Events.ERROR, function (evt, data) {
+                        if (!data || !data.fatal) return;
+                        if (data.type === 'networkError') {
+                            try { hls.startLoad(); } catch (e) { }
+                        } else if (data.type === 'mediaError') {
+                            try { hls.recoverMediaError(); } catch (e) { }
+                        }
+                    });
+                    return;
+                }
+                v.src = url;
+                v.play();
+            } catch (e) {
+                /* 播放失败时保持页面可见，用户可返回并切换线路 */
+            }
+        };
+    })();
+</script>
+</body>
+</html>
