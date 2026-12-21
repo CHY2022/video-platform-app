@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色（夜间）配色。系统处于深色模式，或主题里手动选择「深色」时使用。 -->
+    <color name="brand">#3D6BFF</color>
+    <color name="brand_dark">#2B4FD8</color>
+    <color name="brand_soft">#3D6BFF</color>
+    <color name="accent">#6E9BFF</color>
+    <color name="bg">#0F1216</color>
+    <color name="bg_card">#1A1F27</color>
+    <color name="text_main">#E8ECF2</color>
+    <color name="text_dim">#8A93A3</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_onbrand">#FFFFFF</color>
+    <color name="line">#2A313C</color>
+    <color name="transparent">#00000000</color>
+</resources>
