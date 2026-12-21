@@ -1,0 +1,50 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.videosearch.android'
+    compileSdk 33
+
+    // 指定构建工具版本，避免依赖 Android Studio 的默认版本
+    buildToolsVersion '33.0.2'
+
+    defaultConfig {
+        applicationId 'com.videosearch.android'
+        minSdk 21
+        targetSdk 33
+        versionCode 4
+        versionName '1.2.0'
+    }
+
+    // 自签名配置：密钥库随工程附带，密码也可以自行更换后重新打包
+    signingConfigs {
+        release {
+            storeFile file('../keystore/videosearch.jks')
+            storePassword 'videosearch123'
+            keyAlias 'videosearch'
+            keyPassword 'videosearch123'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lintOptions {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+// 本工程刻意不引入任何第三方依赖：全部使用 Android 系统自带能力，
+// 这样能覆盖尽可能多的安卓版本与手机 / 平板 / 电视设备，且离线也能编译。
+dependencies {
+}
